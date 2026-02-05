@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simple Pong</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Simple Pong</h1>
+        <div class="scoreboard">
+            <div class="score" id="playerScore">玩家1: 0</div>
+            <div class="score" id="highScore">最高分: 0</div>
+            <div class="score" id="computerScore">电脑/玩家2: 0</div>
+            <div class="score" id="playerCoins">💰 0</div>
+        </div>
+        <div id="achievementDisplay"></div>
+
+        <!-- 成就列表面板 -->
+        <div id="achievementPanel" class="modal hidden">
+            <div class="modal-header">
+                <div class="modal-title">🏆 成就列表</div>
+                <button class="modal-close" type="button" onclick="closeAllModals()">×</button>
+            </div>
+            <div class="modal-content">
+                <div id="achievementList" class="list-vertical"></div>
+            </div>
+        </div>
+
+        <!-- 商店列表面板 -->
+        <div id="shopPanel" class="modal hidden">
+            <div class="modal-header">
+                <div class="modal-title">🛒 商店 (💰 <span id="shopCoins">0</span>)</div>
+                <button class="modal-close" type="button" onclick="closeAllModals()">×</button>
+            </div>
+            <div class="modal-content">
+                <div id="shopList" class="list-grid"></div>
+            </div>
+        </div>
+
+        <!-- 游戏模式面板 -->
+        <div id="modePanel" class="modal hidden">
+            <div class="modal-header">
+                <div class="modal-title">🎮 游戏模式</div>
+                <button class="modal-close" type="button" onclick="closeAllModals()">×</button>
+            </div>
+            <div class="modal-content">
+                <div id="modeList" class="list-grid-mode"></div>
+            </div>
+        </div>
+
+        <!-- 音量设置面板 -->
+        <div id="volumePanel" class="modal hidden">
+            <div class="modal-header">
+                <div class="modal-title">⚙️ 音量设置</div>
+                <button class="modal-close" type="button" onclick="closeAllModals()">×</button>
+            </div>
+            <div class="modal-content">
+                <div class="volume-control">
+                    <label for="sfxVolumeSlider">🔊 音效音量</label>
+                    <input type="range" id="sfxVolumeSlider" min="0" max="100" value="50">
+                    <div><span id="sfxVolumeValue">50</span>%</div>
+                </div>
+                <div class="volume-control">
+                    <label for="bgMusicVolumeSlider">🎵 背景音乐音量</label>
+                    <input type="range" id="bgMusicVolumeSlider" min="0" max="100" value="30">
+                    <div><span id="bgMusicVolumeValue">30</span>%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 发球选择弹窗 -->
+        <div id="servePanel" class="modal hidden">
+            <div class="modal-header">
+                <div class="modal-title">🎾 选择发球方</div>
+                <button class="modal-close" type="button" onclick="closeAllModals()">×</button>
+            </div>
+            <div class="modal-content">
+                <div id="serveList" class="list-vertical"></div>
+            </div>
+        </div>
+
+        <!-- 画布尺寸以像素属性为准，CSS 控制展示尺寸 -->
+        <canvas id="gameCanvas" width="800" height="500"></canvas>
+
+        <div class="controls">
+            <button id="startBtn" type="button">开始 / 暂停</button>
+            <button id="resetBtn" type="button">重置分数</button>
+            <button id="serveBtn" type="button" class="hidden">🎾 发球</button>
+            <button id="modeBtn" type="button">模式: <span id="modeText">人机对战</span></button>
+            <button id="settingsBtn" type="button">⚙️ 设置</button>
+            <button id="achievementBtn" type="button">🏆 成就</button>
+            <button id="shopBtn" type="button">🛒 商店</button>
+            <select id="difficultySelect" class="difficulty-select" title="选择游戏难度">
+                <option value="EASY">简单</option>
+                <option value="NORMAL" selected>普通</option>
+                <option value="HARD">困难</option>
+            </select>
+            <div class="hint" id="controlHint">控件：全窗口鼠标/↑↓键控制球拍 | 空格暂停 | 击中道具获取特殊能力</div>
+        </div>
+        <div class="hint hint-accent">
+            得分规则：玩家1接球+1 | 电脑/玩家2接球+1 | ⭐加分球+5 | 累计5道具球+10
+        </div>
+        <div class="hint hint-muted">
+            道具：⚡加速 ↕扩大 🐢减速球 🛡️护盾 ⭐加分
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
